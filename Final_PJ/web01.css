@@ -76,7 +76,7 @@ body {
 }
 
 .sidebar1 h3:hover {
-    background-color: #cefeff;
+    background-color: #e9feff;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     transform: translateY(-1px);
 }

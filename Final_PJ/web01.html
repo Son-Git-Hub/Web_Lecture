@@ -73,9 +73,9 @@
     </script>
   </div>
   
- <div id="tab-project" class="tab-area" style="display: none;">
+ 
+<div id="tab-project" class="tab-area" style="display: none;">
   <div class="container">
-
     <div class="sidebar1">
       <h3 onclick="openGame('vr')">Game_VR</h3>
       <h3 onclick="openGame('new1')">Game_New</h3>
@@ -85,81 +85,163 @@
     </div>
 
     <div class="main">
-      
-      <div id="game-vr" class="game-content">
-        <h2>Game_VR</h2><br>
-        <div class="main2">
-          <h3>개발 이미지</h3>
-          <p>Game_VR 내 개발 이미지</p>
-          <img src="vr_img.png" alt="VR 이미지" style="width: 100%; max-width: 400px; margin-top: 10px; border-radius: 8px;">
-        </div>
-        <div class="main2">
-          <h3>개발 메시지</h3>
-          <p>Game_VR 개발 메시지</p>
-        </div>
-      </div>
 
-      <div id="game-new1" class="game-content" style="display: none;">
-        <h2>Game_New</h2><br>
-        <div class="main2">
-          <h3>개발 이미지</h3>
-          <p>프로젝트 이미지</p>
-          <img src="new1_img.png" alt="Game_New 이미지" style="width: 100%; max-width: 400px; margin-top: 10px; border-radius: 8px;">
-        </div>
-        <div class="main2">
-          <h3>개발 메시지</h3>
-          <p>Game_New 개발 메시지</p>
-        </div>
-      </div>
+  <div id="game-vr" class="game-content">
+    <h2>Game_VR</h2><br>
+    <div class="main2">
+      <h3>개발 이미지</h3>
+      <p>Game_VR 내 개발 이미지</p><br>
+      <div id="vr-preview"></div>
+      <input type="file" id="vr-upload" accept="image/*" hidden>
+      <button onclick="document.getElementById('vr-upload').click()">이미지 추가</button>
+      <button id="vr-delete-btn" onclick="deleteImage('vr')" style="display: none; margin-left: 6px;">이미지 삭제</button>
+    </div>
+    <div class="main2">
+      <h3>개발 메시지</h3>
+      <textarea id="vr-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_VR에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
+    </div>
+  </div>
 
-      <div id="game-new2" class="game-content" style="display: none;">
-        <h2>Game_New 2</h2><br>
-        <div class="main2">
-          <h3>개발 이미지</h3>
-          <p>프로젝트 이미지</p>
-          <img src="new2_img.png" alt="Game_New 2 이미지" style="width: 100%; max-width: 400px; margin-top: 10px; border-radius: 8px;">
-        </div>
-        <div class="main2">
-          <h3>개발 메시지</h3>
-          <p>Game_New 2 개발 메시지</p>
-        </div>
-      </div>
+  <div id="game-new1" class="game-content" style="display: none;">
+    <h2>Game_New</h2><br>
+    <div class="main2">
+      <h3>개발 이미지</h3>
+      <p>Game_New 내 개발 이미지</p><br>
+      <div id="new1-preview"></div>
+      <input type="file" id="new1-upload" accept="image/*" hidden>
+      <button onclick="document.getElementById('new1-upload').click()">이미지 추가</button>
+      <button id="new1-delete-btn" onclick="deleteImage('new1')" style="display: none; margin-left: 6px;">이미지 삭제</button>
+    </div>
+    <div class="main2">
+      <h3>개발 메시지</h3>
+      <textarea id="new1-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
+    </div>
+  </div>
 
-      <div id="game-new3" class="game-content" style="display: none;">
-        <h2>Game_New 3</h2><br>
-        <div class="main2">
-          <h3>개발 이미지</h3>
-          <p>프로젝트 이미지</p>
-          <img src="new3_img.png" alt="Game_New 3 이미지" style="width: 100%; max-width: 400px; margin-top: 10px; border-radius: 8px;">
-        </div>
-        <div class="main2">
-          <h3>개발 메시지</h3>
-          <p>Game_New 3 개발 메시지</p>
-        </div>
-      </div>
+  <div id="game-new2" class="game-content" style="display: none;">
+    <h2>Game_New 2</h2><br>
+    <div class="main2">
+      <h3>개발 이미지</h3>
+      <p>Game_New 2 내 개발 이미지</p><br>
+      <div id="new2-preview"></div>
+      <input type="file" id="new2-upload" accept="image/*" hidden>
+      <button onclick="document.getElementById('new2-upload').click()">이미지 추가</button>
+      <button id="new2-delete-btn" onclick="deleteImage('new2')" style="display: none; margin-left: 6px;">이미지 삭제</button>
+    </div>
+    <div class="main2">
+      <h3>개발 메시지</h3>
+      <textarea id="new2-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New 2에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
+    </div>
+  </div>
 
-      <div id="game-new4" class="game-content" style="display: none;">
-        <h2>Game_New 4</h2><br>
-        <div class="main2">
-          <h3>개발 이미지</h3>
-          <p>프로젝트 이미지</p>
-          <img src="new4_img.png" alt="Game_New 4 이미지" style="width: 100%; max-width: 400px; margin-top: 10px; border-radius: 8px;">
-        </div>
-        <div class="main2">
-          <h3>개발 메시지</h3>
-          <p>Game_New 4 개발 메시지</p>
-        </div>
-      </div>
+  <div id="game-new3" class="game-content" style="display: none;">
+    <h2>Game_New 3</h2><br>
+    <div class="main2">
+      <h3>개발 이미지</h3>
+      <p>Game_New 3 내 개발 이미지</p><br>
+      <div id="new3-preview"></div>
+      <input type="file" id="new3-upload" accept="image/*" hidden>
+      <button onclick="document.getElementById('new3-upload').click()">이미지 추가</button>
+      <button id="new3-delete-btn" onclick="deleteImage('new3')" style="display: none; margin-left: 6px;">이미지 삭제</button>
+    </div>
+    <div class="main2">
+      <h3>개발 메시지</h3>
+      <textarea id="new3-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New 3에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
+    </div>
+  </div>
+
+  <div id="game-new4" class="game-content" style="display: none;">
+    <h2>Game_New 4</h2><br>
+    <div class="main2">
+      <h3>개발 이미지</h3>
+      <p>Game_New 4 내 개발 이미지</p><br>
+      <div id="new4-preview"></div>
+      <input type="file" id="new4-upload" accept="image/*" hidden>
+      <button onclick="document.getElementById('new4-upload').click()">이미지 추가</button>
+      <button id="new4-delete-btn" onclick="deleteImage('new4')" style="display: none; margin-left: 6px;">이미지 삭제</button>
+    </div>
+    <div class="main2">
+      <h3>개발 메시지</h3>
+      <textarea id="new4-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New 4에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
     </div>
   </div>
 </div>
-  
-
+  </div>
+</div>
   <div id="tab-video" class="tab-area" style="display: none; padding: 40px 20px; text-align: center;">
     <h2>시연 영상</h2><br>
     <p>개발 중인 게임의 플레이 영상이 들어갈 공간입니다.</p>
-    -------------------------------------------------------
   </div>
 
+<script>
+    const gameIds = ['vr', 'new1', 'new2', 'new3', 'new4'];
+
+    function showImage(id, imageSrc) {
+        const img = document.createElement('img');
+        img.src = imageSrc;
+        img.alt = id + ' 개발 이미지';
+        img.style.width = '70%';
+        img.style.marginTop = '10px';
+        img.style.borderRadius = '8px';
+
+        const preview = document.getElementById(id + '-preview');
+        preview.innerHTML = '';
+        preview.appendChild(img);
+
+        document.getElementById(id + '-delete-btn').style.display = 'inline-block';
+    }
+
+    function deleteImage(id) {
+        document.getElementById(id + '-preview').innerHTML = '';
+        localStorage.removeItem(id + '_image');
+        document.getElementById(id + '-delete-btn').style.display = 'none';
+        document.getElementById(id + '-upload').value = '';
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        gameIds.forEach(id => {
+            const savedImage = localStorage.getItem(id + '_image');
+            if (savedImage) {
+                showImage(id, savedImage);
+            }
+
+            const savedMsg = localStorage.getItem(id + '_message');
+            if (savedMsg) {
+                document.getElementById(id + '-message').value = savedMsg;
+            }
+        });
+    });
+
+    gameIds.forEach(id => {
+        document.getElementById(id + '-upload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                alert('이미지 파일만 선택할 수 있습니다.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                showImage(id, imageData);
+
+                try {
+                    localStorage.setItem(id + '_image', imageData);
+                } catch (err) {
+                    alert('이미지 용량이 너무 커서 브라우저에 저장할 수 없습니다.');
+                }
+            };
+
+            reader.readAsDataURL(file);
+            this.value = '';
+        });
+
+        document.getElementById(id + '-message').addEventListener('input', function() {
+            localStorage.setItem(id + '_message', this.value);
+        });
+    });
+</script>
 </body>
 </html>
