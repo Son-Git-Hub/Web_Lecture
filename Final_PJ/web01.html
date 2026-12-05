@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>게임 개발 현황</title>
-
-    <link rel="stylesheet" href="web01.css">
+  <link rel="stylesheet" href="web01.css">
 </head>
 <script>
     function openTab(tabId, clickedMenu) {
@@ -24,14 +23,12 @@
     }
 
     function openGame(gameId) {
-  
-    const games = document.querySelectorAll('.game-content');
-    games.forEach(game => {
-        game.style.display = 'none';
-    });
-
-    document.getElementById('game-' + gameId).style.display = 'block';
-}
+        const games = document.querySelectorAll('.game-content');
+        games.forEach(game => {
+            game.style.display = 'none';
+        });
+        document.getElementById('game-' + gameId).style.display = 'block';
+    }
 </script>
 
 <body>
@@ -41,8 +38,8 @@
     <p>Frontend Web Developer</p><br>
     <div class="menu">
       <div class="menu-item active" onclick="openTab('home', this)">홈</div>
-      <div class="menu-item" onclick="openTab('project', this)">프로젝트</div>
       <div class="menu-item" onclick="openTab('video', this)">시연영상</div>
+      <div class="menu-item" onclick="openTab('project', this)">프로젝트</div>
     </div>
   </div>
 
@@ -53,7 +50,7 @@
     </p><br>
    
     <div id="box" class="box1" style="width: 500px; height: 70px; color:black;">
-         마우스를 올려보세요.
+      마우스를 올려보세요.
     </div>
 
     <script>
@@ -62,173 +59,82 @@
         box.addEventListener("mouseover", function() {
             box.style.backgroundColor = "white";
             box.style.color = "skyblue";
-            box.textContent = "환영합니다!";
+            box.textContent = "안녕하세요! 게임 개발 현황 페이지입니다.";
         });
 
         box.addEventListener("mouseout", function() {
             box.style.backgroundColor = "white";
             box.style.color = "black";
-            box.textContent = "마우스를 올려보세요."
+            box.textContent = "마우스를 올려보세요.";
         });
     </script>
   </div>
   
- 
-<div id="tab-project" class="tab-area" style="display: none;">
-  <div class="container">
-    <div class="sidebar1">
-      <h3 onclick="openGame('vr')">Game_VR</h3>
-      <h3 onclick="openGame('new1')">Game_New</h3>
-      <h3 onclick="openGame('new2')">Game_New 2</h3>
-      <h3 onclick="openGame('new3')">Game_New 3</h3>
-      <h3 onclick="openGame('new4')">Game_New 4</h3>
-    </div>
-
-    <div class="main">
-
-  <div id="game-vr" class="game-content">
-    <h2>Game_VR</h2><br>
-    <div class="main2">
-      <h3>개발 이미지</h3>
-      <p>Game_VR 내 개발 이미지</p><br>
-      <div id="vr-preview"></div>
-      <input type="file" id="vr-upload" accept="image/*" hidden>
-      <button onclick="document.getElementById('vr-upload').click()">이미지 추가</button>
-      <button id="vr-delete-btn" onclick="deleteImage('vr')" style="display: none; margin-left: 6px;">이미지 삭제</button>
-    </div>
-    <div class="main2">
-      <h3>개발 메시지</h3>
-      <textarea id="vr-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_VR에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
-    </div>
-  </div>
-
-  <div id="game-new1" class="game-content" style="display: none;">
-    <h2>Game_New</h2><br>
-    <div class="main2">
-      <h3>개발 이미지</h3>
-      <p>Game_New 내 개발 이미지</p><br>
-      <div id="new1-preview"></div>
-      <input type="file" id="new1-upload" accept="image/*" hidden>
-      <button onclick="document.getElementById('new1-upload').click()">이미지 추가</button>
-      <button id="new1-delete-btn" onclick="deleteImage('new1')" style="display: none; margin-left: 6px;">이미지 삭제</button>
-    </div>
-    <div class="main2">
-      <h3>개발 메시지</h3>
-      <textarea id="new1-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
-    </div>
-  </div>
-
-  <div id="game-new2" class="game-content" style="display: none;">
-    <h2>Game_New 2</h2><br>
-    <div class="main2">
-      <h3>개발 이미지</h3>
-      <p>Game_New 2 내 개발 이미지</p><br>
-      <div id="new2-preview"></div>
-      <input type="file" id="new2-upload" accept="image/*" hidden>
-      <button onclick="document.getElementById('new2-upload').click()">이미지 추가</button>
-      <button id="new2-delete-btn" onclick="deleteImage('new2')" style="display: none; margin-left: 6px;">이미지 삭제</button>
-    </div>
-    <div class="main2">
-      <h3>개발 메시지</h3>
-      <textarea id="new2-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New 2에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
-    </div>
-  </div>
-
-  <div id="game-new3" class="game-content" style="display: none;">
-    <h2>Game_New 3</h2><br>
-    <div class="main2">
-      <h3>개발 이미지</h3>
-      <p>Game_New 3 내 개발 이미지</p><br>
-      <div id="new3-preview"></div>
-      <input type="file" id="new3-upload" accept="image/*" hidden>
-      <button onclick="document.getElementById('new3-upload').click()">이미지 추가</button>
-      <button id="new3-delete-btn" onclick="deleteImage('new3')" style="display: none; margin-left: 6px;">이미지 삭제</button>
-    </div>
-    <div class="main2">
-      <h3>개발 메시지</h3>
-      <textarea id="new3-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New 3에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
-    </div>
-  </div>
-
-  <div id="game-new4" class="game-content" style="display: none;">
-    <h2>Game_New 4</h2><br>
-    <div class="main2">
-      <h3>개발 이미지</h3>
-      <p>Game_New 4 내 개발 이미지</p><br>
-      <div id="new4-preview"></div>
-      <input type="file" id="new4-upload" accept="image/*" hidden>
-      <button onclick="document.getElementById('new4-upload').click()">이미지 추가</button>
-      <button id="new4-delete-btn" onclick="deleteImage('new4')" style="display: none; margin-left: 6px;">이미지 삭제</button>
-    </div>
-    <div class="main2">
-      <h3>개발 메시지</h3>
-      <textarea id="new4-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="Game_New 4에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
-    </div>
-  </div>
-</div>
-  </div>
-</div>
-
   <div id="tab-video" class="tab-area" style="display: none; padding: 40px 20px; text-align: center;">
-  <h2>시연 영상</h2><br>
-  <p>영상에 마우스를 올리면 5초간 미리보기가 재생됩니다.</p><br>
+    <h2>시연 영상</h2><br>
 
-  <div class="video-grid">
-    <div class="video-card">
-      <video class="preview-video" muted playsinline preload="metadata">
-        <source src="play_vr.mp4" type="video/mp4">
-      </video>
-      <div class="video-info">
-        <h4>Game_VR</h4>
-        <p>VR 환경 플레이 시연</p>
-      </div>
+    <div style="margin-bottom: 20px;">
+      <input type="file" id="video-upload" accept="video/*" hidden>
+      <button onclick="document.getElementById('video-upload').click()">+ 시연 영상 추가</button>
     </div>
 
-    <div class="video-card">
-      <video class="preview-video" muted playsinline preload="metadata">
-        <source src="2026-10-08 18-37-41.mp4" type="video/mp4">
-      </video>
-      <div class="video-info">
-        <h4>Game_New</h4>
-        <p>Game_New 프로젝트 플레이 시연</p>
-      </div>
-    </div>
-
-    <div class="video-card">
-      <video class="preview-video" muted playsinline preload="metadata">
-        <source src="play_new2.mp4" type="video/mp4">
-      </video>
-      <div class="video-info">
-        <h4>Game_New 2</h4>
-        <p>Game_New 2 프로젝트 플레이 시연</p>
-      </div>
-    </div>
-
-    <div class="video-card">
-      <video class="preview-video" muted playsinline preload="metadata">
-        <source src="play_new2.mp4" type="video/mp4">
-      </video>
-      <div class="video-info">
-        <h4>Game_New 3</h4>
-        <p>Game_New 3 프로젝트 플레이 시연</p>
-      </div>
-    </div>
-
-    <div class="video-card">
-      <video class="preview-video" muted playsinline preload="metadata">
-        <source src="play_new2.mp4" type="video/mp4">
-      </video>
-      <div class="video-info">
-        <h4>Game_New 4</h4>
-        <p>Game_New 4 프로젝트 플레이 시연</p>
-      </div>
-    </div>
-
+    <div class="video-grid" id="video-grid"></div>
   </div>
-</div>
+  
+  <div id="tab-project" class="tab-area" style="display: none;">
+    <div class="container">
+      <div class="sidebar1" id="project-sidebar"></div>
+      <div class="main" id="project-main"></div>
+    </div>
+  </div>
 
-<script>
-    const gameIds = ['vr', 'new1', 'new2', 'new3', 'new4'];
+  <script>
+    const VIDEO_DB_NAME = 'GameVideoDB';
+    const VIDEO_STORE = 'videos';
+
+    const defaultVideos = [
+        { id: 'vr', title: 'Game_VR', subtitle: 'VR_Game 프로젝트 플레이 시연', src: '영상 1.mp4' },
+        { id: 'new1', title: 'Game_New', subtitle: 'Game_New 프로젝트 플레이 시연', src: '영상 2.mp4' },
+        { id: 'new2', title: 'Game_New 2', subtitle: 'Game_New 2 프로젝트 플레이 시연', src: '영상 3.mp4' },
+        { id: 'new3', title: 'Game_New 3', subtitle: 'Game_New 3 프로젝트 플레이 시연', src: '영상 4.mp4' },
+        { id: 'new4', title: 'Game_New 4', subtitle: 'Game_New 4 프로젝트 플레이 시연', src: '영상 5.mp4' }
+    ];
+
+    function openVideoDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open(VIDEO_DB_NAME, 1);
+            req.onupgradeneeded = e => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains(VIDEO_STORE)) {
+                    db.createObjectStore(VIDEO_STORE, { keyPath: 'id' });
+                }
+            };
+            req.onsuccess = e => resolve(e.target.result);
+            req.onerror = e => reject(e.target.error);
+        });
+    }
+
+    function bindPreviewEvent(card) {
+        const video = card.querySelector('.preview-video');
+        let previewTimer = null;
+
+        card.addEventListener('mouseenter', function() {
+            video.currentTime = 0;
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {});
+            }
+            previewTimer = setTimeout(() => {
+                video.pause();
+            }, 5000);
+        });
+
+        card.addEventListener('mouseleave', function() {
+            clearTimeout(previewTimer);
+            video.pause();
+            video.currentTime = 0;
+        });
+    }
 
     function showImage(id, imageSrc) {
         const img = document.createElement('img');
@@ -239,6 +145,7 @@
         img.style.borderRadius = '8px';
 
         const preview = document.getElementById(id + '-preview');
+        if (!preview) return;
         preview.innerHTML = '';
         preview.appendChild(img);
 
@@ -252,73 +159,233 @@
         document.getElementById(id + '-upload').value = '';
     }
 
-    window.addEventListener('DOMContentLoaded', function() {
-        gameIds.forEach(id => {
-            const savedImage = localStorage.getItem(id + '_image');
-            if (savedImage) {
-                showImage(id, savedImage);
-            }
+    function renderVideoCard(videoItem) {
+        const grid = document.getElementById('video-grid');
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.dataset.videoId = videoItem.id;
 
-            const savedMsg = localStorage.getItem(id + '_message');
-            if (savedMsg) {
-                document.getElementById(id + '-message').value = savedMsg;
-            }
+        card.onclick = () => {
+            openTab('project', document.querySelector('.menu-item:nth-child(3)'));
+            openGame(videoItem.id);
+        };
+
+        const videoSrc = videoItem.file ? URL.createObjectURL(videoItem.file) : videoItem.src;
+
+        card.innerHTML = `
+            <video class="preview-video" muted playsinline preload="metadata" src="${videoSrc}"></video>
+            <div class="video-info">
+                <h4>${videoItem.title}</h4>
+                <p>${videoItem.subtitle || '시연 영상'}</p>
+                <div style="margin-top: 8px;">
+                    <button onclick="editVideo('${videoItem.id}', this, event)" style="margin-right: 4px;">수정</button>
+                    <button onclick="deleteVideo('${videoItem.id}', this, event)">삭제</button>
+                </div>
+            </div>
+        `;
+
+        bindPreviewEvent(card);
+        grid.appendChild(card);
+    }
+
+    function renderProjectItem(videoItem, isFirst) {
+        const sidebar = document.getElementById('project-sidebar');
+        const main = document.getElementById('project-main');
+
+        const menuTitle = document.createElement('h3');
+        menuTitle.textContent = videoItem.title;
+        menuTitle.dataset.projectId = videoItem.id;
+        menuTitle.onclick = () => openGame(videoItem.id);
+        sidebar.appendChild(menuTitle);
+
+        const content = document.createElement('div');
+        content.id = 'game-' + videoItem.id;
+        content.className = 'game-content';
+        content.style.display = isFirst ? 'block' : 'none';
+
+        content.innerHTML = `
+            <h2>${videoItem.title}</h2><br>
+            <div class="main2">
+                <h3>개발 이미지</h3>
+                <p>${videoItem.title} 내 개발 이미지</p><br>
+                <div id="${videoItem.id}-preview"></div>
+                <input type="file" id="${videoItem.id}-upload" accept="image/*" hidden>
+                <button onclick="document.getElementById('${videoItem.id}-upload').click()">이미지 추가</button>
+                <button id="${videoItem.id}-delete-btn" onclick="deleteImage('${videoItem.id}')" style="display: none; margin-left: 6px;">이미지 삭제</button>
+            </div>
+            <div class="main2">
+                <h3>개발 메시지</h3>
+                <textarea id="${videoItem.id}-message" class="msg-input" style="width: 70%; min-height: 150px; padding: 12px; font-size: 18px;" placeholder="${videoItem.title}에 대한 개발 일지나 메모를 자유롭게 작성하세요..."></textarea>
+            </div>
+        `;
+
+        main.appendChild(content);
+
+        const savedImage = localStorage.getItem(videoItem.id + '_image');
+        if (savedImage) showImage(videoItem.id, savedImage);
+
+        const msgInput = document.getElementById(videoItem.id + '-message');
+        const savedMsg = localStorage.getItem(videoItem.id + '_message');
+        if (savedMsg) msgInput.value = savedMsg;
+
+        msgInput.addEventListener('input', function() {
+            localStorage.setItem(videoItem.id + '_message', this.value);
         });
-    });
 
-    gameIds.forEach(id => {
-        document.getElementById(id + '-upload').addEventListener('change', function(event) {
+        document.getElementById(videoItem.id + '-upload').addEventListener('change', function(event) {
             const file = event.target.files[0];
             if (!file) return;
-
             if (!file.type.startsWith('image/')) {
                 alert('이미지 파일만 선택할 수 있습니다.');
                 return;
             }
-
             const reader = new FileReader();
             reader.onload = function(e) {
-                const imageData = e.target.result;
-                showImage(id, imageData);
-
+                showImage(videoItem.id, e.target.result);
                 try {
-                    localStorage.setItem(id + '_image', imageData);
+                    localStorage.setItem(videoItem.id + '_image', e.target.result);
                 } catch (err) {
                     alert('이미지 용량이 너무 커서 브라우저에 저장할 수 없습니다.');
                 }
             };
-
             reader.readAsDataURL(file);
             this.value = '';
         });
+    }
 
-        document.getElementById(id + '-message').addEventListener('input', function() {
-            localStorage.setItem(id + '_message', this.value);
-        });
+    async function editVideo(id, btn, event) {
+        event.stopPropagation();
+        const card = btn.closest('.video-card');
+        const titleEl = card.querySelector('h4');
+        const subtitleEl = card.querySelector('p');
+
+        const newTitle = prompt('새 제목을 입력하세요:', titleEl.textContent);
+        if (newTitle === null) return;
+
+        const newSubtitle = prompt('새 소제목을 입력하세요:', subtitleEl.textContent);
+        if (newSubtitle === null) return;
+
+        const finalTitle = newTitle.trim() || titleEl.textContent;
+        const finalSubtitle = newSubtitle.trim() || subtitleEl.textContent;
+
+        const db = await openVideoDB();
+        const tx = db.transaction(VIDEO_STORE, 'readwrite');
+        const store = tx.objectStore(VIDEO_STORE);
+
+        const req = store.get(id);
+        req.onsuccess = () => {
+            let data = req.result;
+            if (!data && !isNaN(id)) {
+                const numReq = store.get(Number(id));
+                numReq.onsuccess = () => {
+                    if (numReq.result) {
+                        numReq.result.title = finalTitle;
+                        numReq.result.subtitle = finalSubtitle;
+                        store.put(numReq.result);
+                    }
+                };
+            } else if (data) {
+                data.title = finalTitle;
+                data.subtitle = finalSubtitle;
+                store.put(data);
+            }
+        };
+
+        titleEl.textContent = finalTitle;
+        subtitleEl.textContent = finalSubtitle;
+
+        const sidebarItem = document.querySelector(`#project-sidebar h3[data-project-id="${id}"]`);
+        if (sidebarItem) sidebarItem.textContent = finalTitle;
+
+        const projectContent = document.getElementById('game-' + id);
+        if (projectContent) {
+            projectContent.querySelector('h2').textContent = finalTitle;
+            projectContent.querySelector('.main2 p').textContent = `${finalTitle} 내 개발 이미지`;
+            projectContent.querySelector('textarea').placeholder = `${finalTitle}에 대한 개발 일지나 메모를 자유롭게 작성하세요...`;
+        }
+    }
+
+    async function deleteVideo(id, btn, event) {
+        event.stopPropagation();
+        const db = await openVideoDB();
+        const tx = db.transaction(VIDEO_STORE, 'readwrite');
+        const store = tx.objectStore(VIDEO_STORE);
+        store.delete(id);
+        if (!isNaN(id)) store.delete(Number(id));
+
+        tx.oncomplete = () => {
+            btn.closest('.video-card').remove();
+
+            const sidebarItem = document.querySelector(`#project-sidebar h3[data-project-id="${id}"]`);
+            if (sidebarItem) sidebarItem.remove();
+
+            const projectContent = document.getElementById('game-' + id);
+            if (projectContent) {
+                const wasVisible = projectContent.style.display !== 'none';
+                projectContent.remove();
+                if (wasVisible) {
+                    const firstProject = document.querySelector('#project-main .game-content');
+                    if (firstProject) firstProject.style.display = 'block';
+                }
+            }
+
+            localStorage.removeItem(id + '_image');
+            localStorage.removeItem(id + '_message');
+        };
+    }
+
+    window.addEventListener('DOMContentLoaded', async function() {
+        const db = await openVideoDB();
+
+        if (!localStorage.getItem('video_db_initialized_v2')) {
+            const clearTx = db.transaction(VIDEO_STORE, 'readwrite');
+            clearTx.objectStore(VIDEO_STORE).clear();
+            await new Promise(resolve => { clearTx.oncomplete = resolve; });
+
+            const initTx = db.transaction(VIDEO_STORE, 'readwrite');
+            const store = initTx.objectStore(VIDEO_STORE);
+            defaultVideos.forEach(item => store.put(item));
+            await new Promise(resolve => { initTx.oncomplete = resolve; });
+
+            localStorage.setItem('video_db_initialized_v2', 'true');
+        }
+
+        const tx = db.transaction(VIDEO_STORE, 'readonly');
+        const req = tx.objectStore(VIDEO_STORE).getAll();
+        req.onsuccess = () => {
+            req.result.forEach((item, index) => {
+                renderVideoCard(item);
+                renderProjectItem(item, index === 0);
+            });
+        };
     });
 
-    document.querySelectorAll('.video-card').forEach(card => {
-    const video = card.querySelector('.preview-video');
-    let previewTimer = null;
+    document.getElementById('video-upload').addEventListener('change', async function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
 
-    // 마우스를 올렸을 때: 5초간 미리보기 재생
-    card.addEventListener('mouseenter', function() {
-        video.currentTime = 0;
-        video.play();
+        if (!file.type.startsWith('video/')) {
+            alert('동영상 파일만 선택할 수 있습니다.');
+            return;
+        }
 
-        previewTimer = setTimeout(() => {
-            video.pause();
-        }, 5000); // 5000ms = 5초
+        const defaultName = file.name.replace(/\.[^/.]+$/, '');
+        const title = prompt('영상 제목을 입력하세요 (예: Game_New 5):', defaultName) || defaultName;
+        const subtitle = prompt('소제목을 입력하세요:', `${title} 프로젝트 플레이 시연`) || `${title} 프로젝트 플레이 시연`;
+
+        const videoItem = { id: 'vid_' + Date.now(), title: title, subtitle: subtitle, file: file };
+
+        const db = await openVideoDB();
+        const tx = db.transaction(VIDEO_STORE, 'readwrite');
+        tx.objectStore(VIDEO_STORE).put(videoItem);
+        tx.oncomplete = () => {
+            renderVideoCard(videoItem);
+            const isFirst = document.querySelectorAll('#project-main .game-content').length === 0;
+            renderProjectItem(videoItem, isFirst);
+        };
+
+        this.value = '';
     });
-
-    // 마우스를 뗐을 때: 정지 및 처음으로 초기화
-    card.addEventListener('mouseleave', function() {
-        clearTimeout(previewTimer);
-        video.pause();
-        video.currentTime = 0;
-    });
-});
-
-</script>
+  </script>
 </body>
 </html>
