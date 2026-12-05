@@ -168,10 +168,64 @@
 </div>
   </div>
 </div>
+
   <div id="tab-video" class="tab-area" style="display: none; padding: 40px 20px; text-align: center;">
-    <h2>시연 영상</h2><br>
-    <p>개발 중인 게임의 플레이 영상이 들어갈 공간입니다.</p>
+  <h2>시연 영상</h2><br>
+  <p>영상에 마우스를 올리면 5초간 미리보기가 재생됩니다.</p><br>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <video class="preview-video" muted playsinline preload="metadata">
+        <source src="play_vr.mp4" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h4>Game_VR</h4>
+        <p>VR 환경 플레이 시연</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <video class="preview-video" muted playsinline preload="metadata">
+        <source src="2026-10-08 18-37-41.mp4" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h4>Game_New</h4>
+        <p>Game_New 프로젝트 플레이 시연</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <video class="preview-video" muted playsinline preload="metadata">
+        <source src="play_new2.mp4" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h4>Game_New 2</h4>
+        <p>Game_New 2 프로젝트 플레이 시연</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <video class="preview-video" muted playsinline preload="metadata">
+        <source src="play_new2.mp4" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h4>Game_New 3</h4>
+        <p>Game_New 3 프로젝트 플레이 시연</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <video class="preview-video" muted playsinline preload="metadata">
+        <source src="play_new2.mp4" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h4>Game_New 4</h4>
+        <p>Game_New 4 프로젝트 플레이 시연</p>
+      </div>
+    </div>
+
   </div>
+</div>
 
 <script>
     const gameIds = ['vr', 'new1', 'new2', 'new3', 'new4'];
@@ -242,6 +296,29 @@
             localStorage.setItem(id + '_message', this.value);
         });
     });
+
+    document.querySelectorAll('.video-card').forEach(card => {
+    const video = card.querySelector('.preview-video');
+    let previewTimer = null;
+
+    // 마우스를 올렸을 때: 5초간 미리보기 재생
+    card.addEventListener('mouseenter', function() {
+        video.currentTime = 0;
+        video.play();
+
+        previewTimer = setTimeout(() => {
+            video.pause();
+        }, 5000); // 5000ms = 5초
+    });
+
+    // 마우스를 뗐을 때: 정지 및 처음으로 초기화
+    card.addEventListener('mouseleave', function() {
+        clearTimeout(previewTimer);
+        video.pause();
+        video.currentTime = 0;
+    });
+});
+
 </script>
 </body>
 </html>

@@ -112,3 +112,52 @@ body {
     display: inline-block;
     margin-top: 70px;
 }
+
+.video-grid {
+    display: flex;
+    flex-wrap: wrap;        /* 화면 너비에 맞게 자동 줄바꿈 */
+    justify-content: center;
+    gap: 20px;              /* 박스 사이 간격 */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.video-card {
+    width: 300px;           /* 작은 박스 크기 */
+    background-color: #ffffff;
+    border: 1px solid #e9e9e7;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.preview-video {
+    width: 100%;
+    height: 170px;          /* 16:9 비율에 맞춘 작은 미리보기 높이 */
+    object-fit: cover;      /* 박스 크기에 맞게 꽉 채움 */
+    background-color: #000000;
+    display: block;
+}
+
+.video-info {
+    padding: 12px 14px;
+}
+
+.video-info h4 {
+    margin-bottom: 4px;
+    font-size: 16px;
+    color: #37352f;
+}
+
+.video-info p {
+    font-size: 13px;
+    color: #5f5e5b;
+}
